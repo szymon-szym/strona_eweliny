@@ -1,0 +1,29 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Hero from '../components/Hero.astro';
+import Values from '../components/Values.astro';
+import SocialProof from '../components/SocialProof.astro';
+import Faq from '../components/Faq.astro';
+import FinalCta from '../components/FinalCta.astro';
+import { getLandingPage } from '../lib/hygraph';
+
+const page = await getLandingPage();
+---
+
+<Layout title={page.seo.title} description={page.seo.description} ogImage={page.seo.ogImage?.url}>
+  <main>
+    <Hero
+      headline={page.hero.headline}
+      subhead={page.hero.subhead}
+      ctaLabel={page.hero.ctaLabel}
+      phoneNumber={page.phoneNumber}
+    />
+    <Values title={page.values.title} items={page.values.items} />
+    <SocialProof 
+      testimonials={page.socialProof.testimonials}
+      gallery={page.socialProof.gallery ?? []}
+    />
+    <Faq items={page.faq.items} />
+    <FinalCta headline={page.finalCta.headline} phoneNumber={page.phoneNumber} />
+  </main>
+</Layout>

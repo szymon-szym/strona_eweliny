@@ -1,0 +1,43 @@
+---
+import { Image } from 'astro:assets';
+import Gallery from './Gallery.astro';
+
+interface Props {
+  testimonials: { author: string; text: string; photo?: { url: string; width: number; height: number } }[];
+  gallery?: { url: string; width: number; height: number }[];
+}
+
+const { testimonials, gallery = [] } = Astro.props;
+---
+
+<section class="bg-gray-50 px-4 py-16">
+  <div class="mx-auto max-w-6xl">
+    <h2 class="mb-12 text-center font-heading text-3xl font-bold md:text-4xl">
+      Co mówią rodzice
+    </h2>
+    <div class="mb-16 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+      {testimonials.map((testimonial) => (
+        <div class="flex flex-col gap-4 rounded-lg bg-white p-6 shadow">
+          {testimonial.photo && (
+            <Image
+              src={testimonial.photo.url}
+              width={testimonial.photo.width}
+              height={testimonial.photo.height}
+              alt={testimonial.author}
+              loading="lazy"
+              class="h-16 w-16 rounded-full object-cover"
+            />
+          )}
+          <p class="text-gray-700 italic">"{testimonial.text}"</p>
+          <p class="font-heading font-bold">— {testimonial.author}</p>
+        </div>
+      ))}
+    </div>
+    {gallery.length > 0 && (
+      <div>
+        <h3 class="mb-6 text-center font-heading text-2xl font-bold">Galeria</h3>
+        <Gallery images={gallery} />
+      </div>
+    )}
+  </div>
+</section>

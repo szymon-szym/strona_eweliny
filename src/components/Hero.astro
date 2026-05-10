@@ -1,0 +1,38 @@
+---
+import { Image } from 'astro:assets';
+
+interface Props {
+  headline: string;
+  subhead: string;
+  ctaLabel: string;
+  phoneNumber: string;
+  image?: { url: string; width: number; height: number; alt?: string };
+}
+
+const { headline, subhead, ctaLabel, phoneNumber, image } = Astro.props;
+---
+
+<section class="flex flex-col items-center gap-6 px-4 py-16 text-center">
+  <h1 class="font-heading text-4xl font-extrabold leading-tight md:text-5xl">
+    {headline}
+  </h1>
+  <p class="max-w-xl text-lg text-gray-600">{subhead}</p>
+  {
+    image && (
+      <Image
+        src={image.url}
+        width={image.width}
+        height={image.height}
+        alt={image.alt ?? headline}
+        loading="eager"
+        class="rounded-2xl object-cover shadow-md"
+      />
+    )
+  }
+  <a
+    href={`tel:${phoneNumber.replace(/\s/g, '')}`}
+    class="rounded-full bg-amber-500 px-8 py-4 font-heading text-xl font-bold text-white shadow hover:bg-amber-600"
+  >
+    {ctaLabel}
+  </a>
+</section>

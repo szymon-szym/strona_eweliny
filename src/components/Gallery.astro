@@ -1,0 +1,22 @@
+---
+import { Image } from 'astro:assets';
+
+interface Props {
+  images: { url: string; width: number; height: number }[];
+}
+
+const { images } = Astro.props;
+---
+
+<div class="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
+  {images.map((image) => (
+    <Image
+      src={image.url}
+      width={image.width}
+      height={image.height}
+      alt="Galeria ceramiki"
+      loading="lazy"
+      class="h-full w-full rounded-lg object-cover shadow"
+    />
+  ))}
+</div>

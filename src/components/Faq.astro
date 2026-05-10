@@ -1,0 +1,26 @@
+---
+interface Props {
+  items: { question: string; answer: string }[];
+}
+
+const { items } = Astro.props;
+---
+
+<section class="px-4 py-16">
+  <div class="mx-auto max-w-3xl">
+    <h2 class="mb-12 text-center font-heading text-3xl font-bold md:text-4xl">
+      Najczęściej zadawane pytania
+    </h2>
+    <div class="space-y-4">
+      {items.map((item) => (
+        <details class="group rounded-lg border border-gray-200 bg-white p-6 shadow-sm">
+          <summary class="cursor-pointer font-heading text-lg font-bold list-none flex items-center justify-between">
+            {item.question}
+            <span class="ml-4 text-amber-500 transition-transform group-open:rotate-180">▼</span>
+          </summary>
+          <p class="mt-4 text-gray-600">{item.answer}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
